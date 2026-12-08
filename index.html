@@ -389,6 +389,15 @@
   .sc-dose::before{content:"</>";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
     font-family:"JetBrains Mono",monospace;font-weight:700;font-size:64px;color:var(--green);
     text-shadow:0 0 34px rgba(43,255,136,.55)}
+  .sc-git{background:linear-gradient(150deg,#020a05,#08301a 55%,#020604)}
+  .sc-git::before{content:"";position:absolute;left:50%;top:50%;width:170px;height:110px;transform:translate(-50%,-50%);
+    background:
+    radial-gradient(circle at 20px 20px, var(--green) 0 11px, rgba(43,255,136,.25) 12px 18px, transparent 19px),
+    radial-gradient(circle at 150px 20px, #5cff9f 0 11px, rgba(43,255,136,.25) 12px 18px, transparent 19px),
+    radial-gradient(circle at 85px 90px, #eafff2 0 11px, rgba(43,255,136,.25) 12px 18px, transparent 19px),
+    linear-gradient(28deg, transparent 46%, rgba(43,255,136,.7) 47% 53%, transparent 54%),
+    linear-gradient(-28deg, transparent 46%, rgba(43,255,136,.7) 47% 53%, transparent 54%);
+    background-repeat:no-repeat;filter:drop-shadow(0 0 18px rgba(43,255,136,.35))}
   .card-body{padding:26px 26px 28px}
   .card-body h3{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
   .card-body h3 a{text-decoration:none}
@@ -399,6 +408,86 @@
     font-style:normal;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.06em;
     background:rgba(43,255,136,.08);border:1px solid rgba(43,255,136,.3);color:#8fffbe;padding:6px 11px;border-radius:99px;
   }
+
+  /* video modal — in-page player for CodingDose reel */
+  .video-modal{
+    position:fixed;inset:0;z-index:180;display:flex;align-items:center;justify-content:center;
+    padding:18px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px));
+  }
+  .video-modal[hidden]{display:none}
+  .video-modal-backdrop{
+    position:absolute;inset:0;background:rgba(1,4,3,.88);backdrop-filter:blur(8px);
+  }
+  .video-modal-panel{
+    position:relative;width:min(800px,100%);max-height:min(92dvh,900px);overflow:auto;
+    background:var(--surface);border:1px solid rgba(43,255,136,.45);border-radius:22px;
+    box-shadow:0 30px 90px rgba(0,0,0,.75),0 0 44px rgba(43,255,136,.16);
+    animation:videoIn .28s cubic-bezier(.22,1,.36,1);
+  }
+  .video-modal-main{display:grid;grid-template-columns:minmax(0,400px) 1fr;align-items:start}
+  @media(max-width:760px){.video-modal-main{grid-template-columns:1fr}}
+  .video-side{padding:16px 18px 18px;min-width:0}
+  @media(max-width:760px){.video-side{padding-top:14px}}
+  .video-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .video-nav-btn{
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:99px;
+    border:1px solid rgba(43,255,136,.4);background:rgba(43,255,136,.07);color:#8fffbe;
+    font-weight:700;font-size:13.5px;transition:background .25s,color .25s,border-color .25s;
+  }
+  .video-nav-btn:hover{background:var(--green);color:#02120a;border-color:var(--green)}
+  .video-count{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--grey)}
+  .video-count b{color:var(--green);font-weight:700}
+  .playlist{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:8px}
+  .playlist button{
+    width:100%;display:flex;align-items:center;gap:12px;text-align:left;min-height:48px;
+    padding:10px 14px;border-radius:13px;border:1px solid var(--line);
+    background:rgba(255,255,255,.03);color:var(--white);font-size:14px;font-weight:600;
+    transition:border-color .25s,background .25s;
+  }
+  .playlist button:hover{border-color:rgba(43,255,136,.55)}
+  .playlist button.active{border-color:var(--green);background:rgba(43,255,136,.1)}
+  .playlist .pl-num{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--green);letter-spacing:.08em;flex:0 0 auto}
+  .playlist .pl-title{flex:1;min-width:0;line-height:1.35}
+  .playlist .pl-state{
+    font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    color:#02120a;background:var(--green);padding:4px 9px;border-radius:99px;font-weight:700;
+    visibility:hidden;flex:0 0 auto;
+  }
+  .playlist button.active .pl-state{visibility:visible}
+  @keyframes videoIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  .video-modal-head{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+    padding:18px 18px 14px;border-bottom:1px solid var(--line);
+  }
+  .video-modal-head h3{font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+  .video-modal-head p{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.08em;color:var(--green);margin-top:5px}
+  .video-modal-close{
+    flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+    background:rgba(255,255,255,.05);color:#fff;font-size:24px;line-height:1;
+    display:flex;align-items:center;justify-content:center;transition:border-color .25s,color .25s,background .25s;
+  }
+  .video-modal-close:hover{border-color:var(--green);color:#8fffbe;background:rgba(43,255,136,.08)}
+  .video-embed-wrap{
+    position:relative;background:#050807;aspect-ratio:4/5;max-height:62dvh;min-height:420px;
+  }
+  @media(max-width:520px){.video-embed-wrap{min-height:380px}}
+  .video-embed-wrap iframe{
+    position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#050807;
+  }
+  .video-embed-fallback{
+    position:absolute;left:12px;right:12px;bottom:12px;z-index:-1;
+    font-size:13px;color:var(--grey);text-align:center;
+  }
+  .video-modal-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    padding:14px 18px 18px;border-top:1px solid var(--line);
+  }
+  .video-modal-foot a{
+    color:#8fffbe;text-decoration:none;font-weight:700;font-size:13.5px;
+    display:inline-flex;align-items:center;min-height:44px;
+  }
+  .video-modal-foot a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+  .video-modal-foot .watch-ig{color:var(--grey);font-weight:600;font-size:12.5px}
 
   /* footer */
   footer{position:relative;margin-top:clamp(80px,10vw,130px);border-top:1px solid var(--line);overflow:hidden;background:#020504}
@@ -473,10 +562,9 @@
         <div class="hero-actions">
           <a class="btn btn-green" href="mailto:ahmedkhan769656@gmail.com">Let's Connect ↓</a>
           <a class="btn btn-ghost" href="#work" data-nav>See my work</a>
-          <a class="btn btn-ghost" href="https://www.instagram.com/vantareel.ai/reels/" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.25 1.25 0 0 0 0-2L7.8 2.9C7 2.4 6 2.9 6 3.8z" fill="currentColor"/></svg>Watch AI Videos</a>
-          <a class="btn btn-ghost" href="https://www.instagram.com/codingdoseofficial/reels/" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.25 1.25 0 0 0 0-2L7.8 2.9C7 2.4 6 2.9 6 3.8z" fill="currentColor"/></svg>Watch Coding Videos</a>
+          <button type="button" class="btn btn-ghost" id="openVideoModal" aria-haspopup="dialog" aria-controls="videoModal"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.25 1.25 0 0 0 0-2L7.8 2.9C7 2.4 6 2.9 6 3.8z" fill="currentColor"/></svg>Watch Coding Videos</button>
         </div>
-        <div class="hero-meta"><span><b>5</b> projects shipped</span><span>·</span><span>Mumbai, India</span><span>·</span><span>Open on Fiverr</span></div>
+        <div class="hero-meta"><span><b>6</b> projects shipped</span><span>·</span><span>Mumbai, India</span><span>·</span><span>Open on Fiverr</span></div>
       </div>
 
       <div class="hero-visual">
@@ -641,6 +729,14 @@
             <div class="stack"><i>Flutter</i></div>
           </div>
         </article>
+        <article class="card rv" data-cat="web">
+          <div class="thumb"><div class="scene sc-git"></div><span class="cat">Web App</span></div>
+          <div class="card-body">
+            <h3>GitHub Clone</h3>
+            <p>A MERN stack clone of GitHub, connected to the real GitHub: create repositories, manage and edit files, and push code to real GitHub.</p>
+            <div class="stack"><i>MongoDB</i><i>Express</i><i>React</i><i>Node.js</i></div>
+          </div>
+        </article>
         <article class="card rv d1" data-cat="video">
           <div class="thumb"><div class="scene sc-dose"></div><span class="cat">AI Video</span></div>
           <div class="card-body">
@@ -676,6 +772,43 @@
       <span>FULL-STACK DEVELOPER · AI VIDEO CREATOR</span>
     </div>
   </footer>
+</div>
+
+<!-- VIDEO MODAL — CodingDose jumble playlist plays directly on this page -->
+<div id="videoModal" class="video-modal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" hidden>
+  <div class="video-modal-backdrop" data-close-video></div>
+  <div class="video-modal-panel">
+    <div class="video-modal-head">
+      <div>
+        <h3 id="videoModalTitle">Coding Seekho Ep 3</h3>
+        <p>@CODINGDOSEOFFICIAL · JUMBLE PLAYLIST — 5 VIDEOS, ONE AFTER ANOTHER</p>
+      </div>
+      <button type="button" class="video-modal-close" data-close-video aria-label="Close video player">&times;</button>
+    </div>
+    <div class="video-modal-main">
+      <div class="video-embed-wrap">
+        <iframe id="videoEmbed" title="Coding Seekho Ep 3 — CodingDose reel" data-src="https://www.instagram.com/reel/DgpyRmAsydY/embed/" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="video-side">
+        <div class="video-controls">
+          <button type="button" class="video-nav-btn" id="videoPrev" aria-label="Previous video">&larr; Prev</button>
+          <span class="video-count" id="videoCount"><b>1</b> / 5</span>
+          <button type="button" class="video-nav-btn" id="videoNext" aria-label="Next video">Next &rarr;</button>
+        </div>
+        <ol class="playlist" id="videoPlaylist">
+          <li><button type="button" data-video-index="0" data-url="https://www.instagram.com/reel/DgpyRmAsydY/" class="active" aria-current="true"><span class="pl-num">01</span><span class="pl-title">Coding Seekho Ep 3</span><span class="pl-state">Playing</span></button></li>
+          <li><button type="button" data-video-index="1" data-url="https://www.instagram.com/reel/Dgnb5wdsaXV/"><span class="pl-num">02</span><span class="pl-title">Coding Seekho Ep 2</span><span class="pl-state">Playing</span></button></li>
+          <li><button type="button" data-video-index="2" data-url="https://www.instagram.com/reel/Dgk5koEM_Ny/"><span class="pl-num">03</span><span class="pl-title">Coding Seekho Ep 1</span><span class="pl-state">Playing</span></button></li>
+          <li><button type="button" data-video-index="3" data-url="https://www.instagram.com/reel/DghzmWRoE_B/"><span class="pl-num">04</span><span class="pl-title">AI Tools Ep 11 — Motion Graphics</span><span class="pl-state">Playing</span></button></li>
+          <li><button type="button" data-video-index="4" data-url="https://www.instagram.com/reel/DgesHV2smBY/"><span class="pl-num">05</span><span class="pl-title">AI Tools Ep 10 — Kaggle</span><span class="pl-state">Playing</span></button></li>
+        </ol>
+      </div>
+    </div>
+    <div class="video-modal-foot">
+      <a href="https://www.instagram.com/codingdoseofficial/reels/" target="_blank" rel="noopener">See all CodingDose videos &rarr;</a>
+      <a class="watch-ig" id="watchOnInstagram" href="https://www.instagram.com/reel/DgpyRmAsydY/" target="_blank" rel="noopener">Watch on Instagram</a>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1028,6 +1161,82 @@
       }, 400);
     });
   });
+
+  /* ---------- VIDEO MODAL — JUMBLE PLAYLIST (5 CodingDose reels, Ep 3 first, play one after another) ---------- */
+  var playlist = [
+    { title: "Coding Seekho Ep 3", embed: "https://www.instagram.com/reel/DgpyRmAsydY/embed/", link: "https://www.instagram.com/reel/DgpyRmAsydY/" },
+    { title: "Coding Seekho Ep 2", embed: "https://www.instagram.com/reel/Dgnb5wdsaXV/embed/", link: "https://www.instagram.com/reel/Dgnb5wdsaXV/" },
+    { title: "Coding Seekho Ep 1", embed: "https://www.instagram.com/reel/Dgk5koEM_Ny/embed/", link: "https://www.instagram.com/reel/Dgk5koEM_Ny/" },
+    { title: "AI Tools Ep 11 — Motion Graphics", embed: "https://www.instagram.com/reel/DghzmWRoE_B/embed/", link: "https://www.instagram.com/reel/DghzmWRoE_B/" },
+    { title: "AI Tools Ep 10 — Kaggle", embed: "https://www.instagram.com/reel/DgesHV2smBY/embed/", link: "https://www.instagram.com/reel/DgesHV2smBY/" }
+  ];
+  var openVideoBtn = document.getElementById("openVideoModal");
+  var videoModal = document.getElementById("videoModal");
+  var videoEmbed = document.getElementById("videoEmbed");
+  var videoTitle = document.getElementById("videoModalTitle");
+  var videoCount = document.getElementById("videoCount");
+  var watchOnInstagram = document.getElementById("watchOnInstagram");
+  var playlistBtns = videoModal ? Array.prototype.slice.call(videoModal.querySelectorAll("[data-video-index]")) : [];
+  var currentVideo = 0;
+  var lastFocus = null;
+
+  function loadVideo(index){
+    currentVideo = ((index % playlist.length) + playlist.length) % playlist.length;
+    var v = playlist[currentVideo];
+    if (videoEmbed){
+      videoEmbed.setAttribute("src", v.embed);
+      videoEmbed.setAttribute("title", v.title + " — CodingDose reel");
+    }
+    if (videoTitle) videoTitle.textContent = v.title;
+    if (videoCount) videoCount.innerHTML = "<b>" + (currentVideo + 1) + "</b> / " + playlist.length;
+    if (watchOnInstagram) watchOnInstagram.setAttribute("href", v.link);
+    playlistBtns.forEach(function(btn, i){
+      var isActive = i === currentVideo;
+      btn.classList.toggle("active", isActive);
+      if (isActive) btn.setAttribute("aria-current", "true");
+      else btn.removeAttribute("aria-current");
+    });
+  }
+  function nextVideo(){ loadVideo(currentVideo + 1); }
+  function prevVideo(){ loadVideo(currentVideo - 1); }
+
+  function openVideo(){
+    if (!videoModal) return;
+    lastFocus = document.activeElement;
+    loadVideo(0); // Ep 3 always plays first; Next/playlist moves through the jumble mix
+    videoModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    var closeBtn = videoModal.querySelector(".video-modal-close");
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeVideo(){
+    if (!videoModal) return;
+    videoModal.hidden = true;
+    document.body.style.overflow = "";
+    if (videoEmbed) videoEmbed.removeAttribute("src");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  if (openVideoBtn) openVideoBtn.addEventListener("click", openVideo);
+  var videoNextBtn = document.getElementById("videoNext");
+  var videoPrevBtn = document.getElementById("videoPrev");
+  if (videoNextBtn) videoNextBtn.addEventListener("click", nextVideo);
+  if (videoPrevBtn) videoPrevBtn.addEventListener("click", prevVideo);
+  playlistBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      loadVideo(parseInt(btn.getAttribute("data-video-index"), 10) || 0);
+    });
+  });
+  if (videoModal){
+    videoModal.querySelectorAll("[data-close-video]").forEach(function(el){
+      el.addEventListener("click", closeVideo);
+    });
+    document.addEventListener("keydown", function(ev){
+      if (videoModal.hidden) return;
+      if (ev.key === "Escape") closeVideo();
+      else if (ev.key === "ArrowRight") nextVideo();
+      else if (ev.key === "ArrowLeft") prevVideo();
+    });
+  }
 })();
 </script>
 </body>
